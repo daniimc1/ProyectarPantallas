@@ -1,0 +1,212 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #000;
+  color: #fff;
+  font-family: system-ui, -apple-system, sans-serif;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.etiqueta {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 20;
+  background: rgba(31, 41, 55, 0.8);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4ade80;
+  transition: opacity 1s ease;
+}
+
+/* Se muestra al conectar, renombrar o identificar y se apaga sola a los 5 s */
+.etiqueta.apagada {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Contenedor a pantalla completa; con ?rotar=90|270 se gira para teles en vertical.
+   El transform lo convierte en bloque contenedor de todo lo que es position:fixed. */
+#escena {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.rotar-90 #escena,
+body.rotar-270 #escena {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: 100vh;
+  height: 100vw;
+}
+
+body.rotar-90 #escena { transform: translate(-50%, -50%) rotate(90deg); }
+body.rotar-270 #escena { transform: translate(-50%, -50%) rotate(270deg); }
+
+.indicador {
+  position: fixed;
+  left: 20px;
+  bottom: 16px;
+  z-index: 20;
+  background: rgba(31, 41, 55, 0.8);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #fbbf24;
+}
+
+.indicador.ok {
+  color: #4ade80;
+}
+
+.etiqueta.desconectado {
+  color: #f87171;
+}
+
+.btn-audio {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reposo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+/* Unidades de la ESCENA: al girar 90/270 el ancho de la escena es el alto del viewport y viceversa */
+:root { --ew: 1vw; --eh: 1vh; }
+body.rotar-90,
+body.rotar-270 { --ew: 1vh; --eh: 1vw; }
+
+.reposo img {
+  max-width: 60%;
+  max-height: 60%;
+  object-fit: contain;
+}
+
+.reposo h1 {
+  font-size: 8rem;
+  letter-spacing: 0.3em;
+  margin: 0;
+  text-align: center;
+}
+
+.identificador {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: calc(1.5 * var(--eh));
+  padding: calc(4 * var(--ew));
+  text-align: center;
+  background: rgba(0, 0, 0, 0.82);
+  color: #3b82f6;
+}
+
+.identificador .id-nombre {
+  font-size: calc(12 * var(--ew));
+  font-weight: 900;
+  line-height: 1.05;
+  color: #fff;
+  word-break: break-word;
+}
+
+.identificador .id-codigo {
+  font-size: calc(4 * var(--ew));
+  font-weight: 700;
+  font-family: ui-monospace, Consolas, monospace;
+  color: #3b82f6;
+}
+
+.identificador .id-zona {
+  font-size: calc(4 * var(--ew));
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+/* Playlist: dos capas apiladas. «activa» se ve encima; «debajo» sigue visible hasta que la nueva ya se ve. */
+.playlist {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #000;
+}
+
+.capa-pl {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  visibility: hidden;
+}
+
+.capa-pl.debajo {
+  visibility: visible;
+  z-index: 1;
+}
+
+.capa-pl.activa {
+  visibility: visible;
+  z-index: 2;
+}
+
+.pl-video,
+.pl-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+.video-pantalla,
+.imagen-pantalla {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+/* Encuadre «Original» elegido en el mando: se ve el archivo completo, con bandas si no es 16:9 */
+body.ajuste-contain .pl-video,
+body.ajuste-contain .pl-img,
+body.ajuste-contain .video-pantalla,
+body.ajuste-contain .imagen-pantalla {
+  object-fit: contain;
+}

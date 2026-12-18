@@ -1,0 +1,8 @@
+# Copia este archivo como .dev.vars para `wrangler dev` (está excluido del control de versiones).
+# En producción: npx wrangler secret put <NOMBRE>
+
+# PIN del mando (vacío = sin PIN)
+MANDO_PIN=
+
+# Secreto de la aplicación de Entra ID (solo hace falta con SP_MOCK=0)
+ENTRA_CLIENT_SECRET=

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mando · Pantallas</title>
+  <meta name="theme-color" content="#0b0f17">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/img/icono-192.png">
+  <link rel="apple-touch-icon" href="/img/icono-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mando">
+  <link rel="stylesheet" href="/css/mando.css">
+</head>
+<body>
+  <!-- Iconos (trazo 1.75): se usan con <svg class="ico"><use href="#i-…"/></svg> -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-pantalla" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-stand" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="6" rx="1.5"/><rect x="13" y="4" width="8" height="6" rx="1.5"/><rect x="3" y="14" width="8" height="6" rx="1.5"/><rect x="13" y="14" width="8" height="6" rx="1.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+    <symbol id="i-detener" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-anterior" viewBox="0 0 24 24"><path d="M18 6l-8 6 8 6zM6 5v14"/></symbol>
+    <symbol id="i-siguiente" viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM18 5v14"/></symbol>
+    <symbol id="i-identificar" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.7-7 9.5-4.1-1.8-7-5.1-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-descarga" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/></symbol>
+    <symbol id="i-sin-red" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16a5 5 0 0 1 7 0M5 12.5a10 10 0 0 1 5-2.7M19 12.5a10 10 0 0 0-3.2-2.2M12 19.5v.1"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></symbol>
+    <symbol id="i-imagen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.7"/><path d="M5 18l5-5 3 3 3-3 4 4"/></symbol>
+    <symbol id="i-lista" viewBox="0 0 24 24"><path d="M4 6h11M4 12h11M4 18h7M17 14v6l4-3z"/></symbol>
+    <symbol id="i-bucle" viewBox="0 0 24 24"><path d="M5 11V9a3 3 0 0 1 3-3h11M16 3l3 3-3 3M19 13v2a3 3 0 0 1-3 3H5M8 21l-3-3 3-3"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="cabecera">
+      <div class="cab-fila">
+        <div class="marca">
+          <h1>Mando</h1>
+          <span id="nombre-stand"></span>
+        </div>
+        <span class="pildora" id="conexion" role="status">Conectando</span>
+        <button type="button" class="btn btn-icono" id="btn-ajustes" aria-label="Ajustes del mando">
+          <svg class="ico"><use href="#i-ajustes"/></svg>
+        </button>
+      </div>
+      <div class="teles" id="teles" aria-label="Destino: pantallas del stand"></div>
+    </header>
+
+    <main class="centro">
+      <nav class="pestanas" aria-label="Biblioteca">
+        <button type="button" class="pestana" data-pestana="video" aria-pressed="true"><svg class="ico"><use href="#i-video"/></svg><span>Vídeos</span></button>
+        <button type="button" class="pestana" data-pestana="imagen" aria-pressed="false"><svg class="ico"><use href="#i-imagen"/></svg><span>Imágenes</span></button>
+        <button type="button" class="pestana" data-pestana="playlist" aria-pressed="false"><svg class="ico"><use href="#i-lista"/></svg><span>Playlists</span></button>
+      </nav>
+      <div class="desplazable">
+        <p class="vacio" id="vacio" hidden></p>
+        <div class="galeria" id="galeria"></div>
+      </div>
+    </main>
+
+    <footer class="reproductor" id="reproductor">
+      <div class="fila-ahora">
+        <div class="ahora" id="ahora">
+          <p class="ahora-destino" id="ahora-destino">Todo el stand</p>
+          <p class="ahora-titulo" id="ahora-titulo">Nada en reproducción</p>
+          <p class="ahora-detalle" id="ahora-detalle"></p>
+        </div>
+        <div class="encuadre" role="group" aria-label="Encuadre en las teles">
+          <button type="button" data-ajuste="cover" aria-pressed="false">Llenar</button>
+          <button type="button" data-ajuste="contain" aria-pressed="false">Original</button>
+        </div>
+      </div>
+      <div class="tiempo" id="barra-tiempo" role="slider" tabindex="0" aria-label="Posición del vídeo" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-disabled="true">
+        <div class="progreso"><div id="progreso"></div><i id="tirador"></i></div>
+        <div class="flotante" id="flotante" aria-hidden="true" hidden>
+          <div class="previa"><video id="previa" muted preload="metadata" playsinline></video></div>
+          <div class="burbuja" id="burbuja"><strong id="burbuja-tiempo">00:00</strong><small id="burbuja-fina" hidden>Precisión fina</small></div>
+        </div>
+      </div>
+      <div class="controles">
+        <button type="button" class="btn control" id="btn-anterior"><svg class="ico"><use href="#i-anterior"/></svg><span>Anterior</span></button>
+        <button type="button" class="btn control principal" id="btn-pausa"><svg class="ico"><use href="#i-pausa"/></svg><span>Pausa</span></button>
+        <button type="button" class="btn control" id="btn-siguiente"><svg class="ico"><use href="#i-siguiente"/></svg><span>Siguiente</span></button>
+        <button type="button" class="btn control" id="btn-detener"><svg class="ico"><use href="#i-detener"/></svg><span>Detener</span></button>
+        <button type="button" class="btn control" id="btn-identificar"><svg class="ico"><use href="#i-identificar"/></svg><span>Identificar</span></button>
+      </div>
+      <button type="button" class="btn secundario" id="btn-quitar-espera" hidden><svg class="ico"><use href="#i-cerrar"/></svg><span>Quitar fondo de espera</span></button>
+    </footer>
+  </div>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="dlg-ajustes">
+    <form id="form-ajustes" method="dialog">
+      <h2>Ajustes del mando</h2>
+      <p class="error" id="ajustes-error" role="alert" hidden></p>
+      <label>Stand
+        <input type="text" id="campo-stand" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="stand-01">
+      </label>
+      <label>PIN del mando
+        <input type="password" id="campo-pin" maxlength="64" autocomplete="off" inputmode="numeric">
+      </label>
+      <div class="respaldo-actual">
+        <svg class="ico"><use href="#i-escudo"/></svg>
+        <p>Respaldo sin conexión: <strong id="respaldo-nombre">ninguno</strong></p>
+        <button type="button" class="btn" id="btn-quitar-respaldo" hidden>Quitar</button>
+      </div>
+      <div class="dlg-botones">
+        <button type="button" class="btn" id="btn-cancelar">Cancelar</button>
+        <button type="submit" class="btn principal">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/shared/ws-cliente.js"></script>
+  <script src="/js/shared/reloj.js"></script>
+  <script src="/js/shared/medios.js"></script>
+  <script src="/js/mando.js"></script>
+</body>
+</html>

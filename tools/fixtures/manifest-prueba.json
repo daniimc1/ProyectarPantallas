@@ -1,0 +1,45 @@
+{
+  "version": "fixture",
+  "generado": "2026-12-10T11:37:41.582Z",
+  "archivos": [
+    {
+      "clave": "media/A1-e1.mp4",
+      "url": "/media/A1-e1.mp4",
+      "nombre": "promo.mp4",
+      "ruta": "Generico/promo.mp4",
+      "tipo": "video",
+      "size": 1000,
+      "etag": "e1",
+      "mtime": 1,
+      "grupos": [
+        "all"
+      ]
+    },
+    {
+      "clave": "media/B2-e2.png",
+      "url": "/media/B2-e2.png",
+      "nombre": "cartel.png",
+      "ruta": "Generico/cartel.png",
+      "tipo": "imagen",
+      "size": 1000,
+      "etag": "e2",
+      "mtime": 1,
+      "grupos": [
+        "all"
+      ]
+    },
+    {
+      "clave": "media/C3-e3.mp4",
+      "url": "/media/C3-e3.mp4",
+      "nombre": "stand2.mp4",
+      "ruta": "Generico/Stand-02/stand2.mp4",
+      "tipo": "video",
+      "size": 1000,
+      "etag": "e3",
+      "mtime": 1,
+      "grupos": [
+        "stand-02"
+      ]
+    }
+  ]
+}

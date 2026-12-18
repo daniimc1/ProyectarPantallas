@@ -1,0 +1,71 @@
+# ── Dependencias y artefactos de Cloudflare ───────────────────────────────
+node_modules/
+.wrangler/
+dist/
+build/
+.cache/
+.tmp/
+tmp/
+*.tgz
+
+# ── Secretos y configuración local (wrangler dev los lee de aquí) ─────────
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+*.p12
+*.pfx
+.mcp.json
+
+# ── Herramientas de Claude (no se sube nada de esto) ──────────────────────
+.claude/
+.claude.json
+CLAUDE.md
+
+# ── Medios: viven en SharePoint → R2, nunca en el repositorio ─────────────
+_migrar-a-sharepoint/
+public/videos/
+public/fondos/
+/sharepoint-mock/
+*.mp4
+*.mov
+*.webm
+*.m4v
+*.mkv
+*.avi
+# Imagen generada sin usar en el código (3,5 MB)
+public/img/Gemini_Generated_Image_*
+# Miniaturas / previsualizaciones generadas
+*.thumb.*
+thumbs/
+thumbnails/
+miniaturas/
+# …salvo los medios de prueba ligeros de SP_MOCK (npm run sembrar), ya dentro de tools/fixtures
+!tools/fixtures/sharepoint-mock/Generico/promo.mp4
+!tools/fixtures/sharepoint-mock/Generico/demo-a.mp4
+!tools/fixtures/sharepoint-mock/Generico/Stand-02/demo-stand02.mp4
+!tools/fixtures/promo.mp4
+
+# ── Fully Kiosk: APK, ajustes exportados y configs por stand ──────────────
+# (llevan la IP local del portátil, el PIN cifrado del kiosco y el APK pesa 7 MB.
+#  Se regeneran con `node tools/generar-configs.mjs <url>`, que lee fully-settings.json)
+*.apk
+fully-settings.json
+configs/
+
+# ── Datos del servidor Node anterior (ahora viven en los Durable Objects) ─
+data/
+
+# ── Sistema, editores y logs ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+*.swp

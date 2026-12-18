@@ -1,0 +1,33 @@
+{
+  "name": "pantallas-francia",
+  "version": "1.0.0",
+  "description": "Cartelería digital interactiva por stands: Cloudflare Workers + R2 + Durable Objects, con SharePoint como fuente de medios",
+  "main": "worker/src/index.js",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run --outdir dist",
+    "probar-sala": "node tools/probar-sala.mjs",
+    "start": "node server.js",
+    "simular": "node tools/simular-pantallas.js",
+    "test": "node tools/probar-sala.mjs",
+    "sembrar": "node tools/sembrar-r2.mjs",
+    "orden": "node tools/orden.mjs",
+    "probar-tele": "node tools/probar-tele.mjs",
+    "probar-mando": "node tools/probar-mando.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "socket.io-client": "^4.8.4",
+    "wrangler": "^4.172.1"
+  }
+}

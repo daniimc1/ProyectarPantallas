@@ -1,0 +1,70 @@
+// Configuración de Cloudflare para pantallas-francia.
+//
+// Lista para probar 100 % en local con `npm run dev` (wrangler dev): R2, Durable Objects y el Cron se emulan en
+// .wrangler/state, sin cuenta de pago ni R2 activado. SP_MOCK=1 hace que la sincronización lea un listado de
+// ejemplo en vez de Microsoft Graph.
+//
+// Antes de `wrangler deploy` (cuando estén activados R2 y el plan adecuado):
+//   1. npx wrangler r2 bucket create pantallas-media
+//   2. Rellenar ENTRA_TENANT_ID, ENTRA_CLIENT_ID y SP_SITE_ID y poner SP_MOCK a "0"
+//   3. npx wrangler secret put ENTRA_CLIENT_SECRET   ·   npx wrangler secret put MANDO_PIN
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pantallas-francia",
+  "main": "worker/src/index.js",
+  "compatibility_date": "2025-11-01",
+
+  // HTML/CSS/JS desde public/. El Worker solo atiende la API, los medios y el WebSocket.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    // Sin redirecciones /pantalla.html → /pantalla: el Service Worker precachea las URL tal cual
+    "html_handling": "none",
+    "run_worker_first": ["/api/*", "/media/*", "/ws"]
+  },
+
+  // Medios copiados desde SharePoint + manifest.json. En local se emula en .wrangler/state/v3/r2.
+  "r2_buckets": [
+    { "binding": "MEDIA_BUCKET", "bucket_name": "pantallas-media" }
+  ],
+
+  // Una sala (Durable Object) por grupo/stand: WebSockets en vivo y estado persistente del stand.
+  "durable_objects": {
+    "bindings": [
+      { "name": "SALA_STAND", "class_name": "SalaStand" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["SalaStand"] }
+  ],
+
+  // Sincronización SharePoint → R2. En local no corre sola: `npm run dev` arranca con --test-scheduled y se
+  // dispara con  curl "http://localhost:8787/__scheduled?cron=*/5+*+*+*+*"
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+
+  // Id de la versión desplegada: la sala lo envía en `bienvenida` y las teles se recargan solas si cambia
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+
+  "vars": {
+    "SP_MOCK": "1",
+    "ENTRA_TENANT_ID": "",
+    "ENTRA_CLIENT_ID": "",
+    "SP_SITE_ID": "",
+    "SP_DRIVE_ID": "",
+    "SP_CARPETA_RAIZ": "Generico",
+    "LATIDO_INESTABLE_MS": "20000",
+    "LATIDO_BARRIDO_MS": "5000"
+  },
+  // Secretos (no van aquí): ENTRA_CLIENT_SECRET, MANDO_PIN  →  `wrangler secret put` / en local: .dev.vars
+
+  // Escucha en toda la LAN para probar con Fire TV y tablets reales contra el portátil
+  "dev": {
+    "ip": "0.0.0.0",
+    "port": 8787
+  },
+
+  "observability": { "enabled": true }
+}

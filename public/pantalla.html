@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantalla TV</title>
+  <link rel="stylesheet" href="/css/pantalla.css">
+</head>
+<body>
+  <div id="escena">
+  <div class="etiqueta" id="badge-id">Conectando...</div>
+  <div class="indicador oculto" id="indicador-cache"></div>
+  <button type="button" class="btn-audio oculto" id="btn-audio">🔇 Pulsa aquí para activar audio</button>
+
+  <!-- Reposo: logo centrado (con fallback a texto "IMC") -->
+  <div class="reposo" id="pantalla-reposo">
+    <img id="logo" class="oculto" alt="IMC">
+    <h1 id="logo-texto" class="oculto">IMC</h1>
+  </div>
+
+  <!-- Imagen / GIF de espera -->
+  <img id="imagen" class="imagen-pantalla oculto" alt="">
+
+  <!-- Identificador gigante -->
+  <div class="identificador oculto" id="pantalla-id">
+    <div class="id-nombre" id="id-nombre"></div>
+    <div class="id-codigo" id="id-codigo"></div>
+    <div class="id-zona" id="id-zona"></div>
+  </div>
+
+  <!-- Reproductor de vídeo (contenido o vídeo de espera en bucle) -->
+  <video id="reproductor" class="video-pantalla oculto" playsinline></video>
+
+  <!-- Playlist: dos capas (vídeo + imagen cada una) para encadenar ítems sin pantallazos negros -->
+  <div class="playlist oculto" id="playlist">
+    <div class="capa-pl"><video class="pl-video oculto" playsinline muted></video><img class="pl-img oculto" alt=""></div>
+    <div class="capa-pl"><video class="pl-video oculto" playsinline muted></video><img class="pl-img oculto" alt=""></div>
+  </div>
+
+  </div>
+
+  <!-- El orden importa: scripts clásicos que exponen un global cada uno. Lista espejo en /sw.js (SHELL_TELE). -->
+  <script src="/js/shared/ws-cliente.js"></script>
+  <script src="/js/shared/reloj.js"></script>
+  <script src="/js/shared/medios.js"></script>
+  <script src="/js/pantalla/identidad.js"></script>
+  <script src="/js/pantalla/almacen.js"></script>
+  <script src="/js/pantalla/sincronizacion.js"></script>
+  <script src="/js/pantalla/playlist.js"></script>
+  <script src="/js/pantalla.js"></script>
+</body>
+</html>
